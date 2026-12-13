@@ -1,0 +1,48 @@
+{% extends "blogs/base.html" %}
+{% load static %}
+{% block title %}{% if post.pk %}Edit Article{% else %}New Post{% endif %} · My Personal Blog{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'blogs/css/highlight.css' %}">
+  <script src="{% static 'blogs/js/mathjax-config.js' %}" defer></script>
+  <script src="{% static 'blogs/js/editor.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+  <template id="math-loader">{% include "blogs/mathjax.html" %}</template>
+  <form class="editor" method="post" enctype="multipart/form-data" data-preview="{% url 'blogs:preview' %}">
+    {% csrf_token %}
+    <h1>{% if post.pk %}Edit Article{% else %}New Post{% endif %}</h1>
+    {{ form.non_field_errors }}
+    <div>{{ form.title.label_tag }}{{ form.title }}{{ form.title.errors }}</div>
+    <div>{{ form.summary.label_tag }}{{ form.summary }}{{ form.summary.errors }}</div>
+    <div class="columns">
+      <div>{{ form.category.label_tag }}{{ form.category }}{{ form.category.errors }}</div>
+      <div><label for="id_tags">标签（逗号分隔）</label>{{ form.tags }}{{ form.tags.errors }}</div>
+    </div>
+    <details class="syntax">
+      <summary>Markdown 语法提示</summary>
+      <p>## 标题　**粗体**　*斜体*　&gt; 引用　- 列表　[链接](网址)　![图片](网址)</p>
+      <p>用三个反引号和语言名开始代码块，用三个反引号结束。行内公式用 $x$，独立公式用 $$ 包围。</p>
+      <p>Tab 插入四个空格，Shift + Tab 返回上一控件。</p>
+    </details>
+    <div class="switches" hidden>
+      <button type="button" aria-controls="source" aria-pressed="true">编辑</button>
+      <button type="button" aria-controls="preview" aria-pressed="false">预览</button>
+    </div>
+    {{ form.text.errors }}
+    <div class="columns workspace">
+      <div id="source">{{ form.text.label_tag }}{{ form.text }}</div>
+      <section id="preview" aria-label="实时预览">
+        <div>实时预览 <small role="status"></small></div>
+        <div class="preview-content"></div>
+      </section>
+    </div>
+    <div class="cover">{{ form.cover_image.label_tag }}（可选，最大 5 MB）
+      {{ form.cover_image }}{{ form.cover_image.errors }}
+      {% if form.errors and form.files %}<p>请在重新提交前再次选择封面文件。</p>{% endif %}
+    </div>
+    <div class="editor-actions">
+      <button class="action" type="submit">保存文章</button>
+      <a href="{% if post.pk %}{% url 'blogs:post_detail' post.pk %}{% else %}{% url 'blogs:home' %}{% endif %}">取消编辑</a>
+    </div>
+  </form>
+{% endblock %}

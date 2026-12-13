@@ -1,0 +1,33 @@
+/* Pygments token colors on the article's dark code background. */
+.article-text .article-code :is(.c, .ch, .cm, .cp, .cpf, .c1, .cs, .sd) {
+    color: #ABBDB4;
+    font-style: italic;
+}
+
+.article-text .article-code :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nt, .nb, .bp, .o, .ow) {
+    color: #9CC1DE;
+}
+
+.article-text .article-code :is(.s, .sa, .sb, .sc, .dl, .s2, .sh, .si, .sx, .s1, .ss, .gi) {
+    color: #B9D2A1;
+}
+
+.article-text .article-code :is(.m, .mb, .mf, .mh, .mi, .mo, .il) {
+    color: #D8B7D4;
+}
+
+.article-text .article-code :is(.na, .nc, .no, .nn, .nf, .fm, .gh, .gu) {
+    color: #A5D2CC;
+}
+
+.article-text .article-code :is(.se, .sr, .nd, .ni) {
+    color: #E0C69A;
+}
+
+.article-text .article-code :is(.err, .ne, .gd, .gr, .gt) {
+    color: #EEABA9;
+}
+
+.article-text .article-code :is(.p, .pm) {
+    color: #DEE5E0;
+}

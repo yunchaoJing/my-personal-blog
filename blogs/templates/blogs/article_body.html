@@ -1,0 +1,23 @@
+{% if article.sections %}
+  <details class="article-toc" data-article-toc>
+    <summary>文章目录</summary>
+    <nav aria-label="文章目录">
+      <ul>
+        {% for section in article.sections %}
+          <li>
+            <a href="#{{ section.id }}">{{ section.title }}</a>
+            {% if section.children %}
+              <ul>
+                {% for subsection in section.children %}
+                  <li><a href="#{{ subsection.id }}">{{ subsection.title }}</a></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </details>
+{% endif %}
+
+<div class="article-text">{{ article.html }}</div>

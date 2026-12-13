@@ -1,0 +1,27 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}About · My Personal Blog{% endblock %}
+
+{% block content %}
+  <section class="about-intro" aria-labelledby="about-title">
+    <p class="eyebrow" lang="en">My Personal Blog</p>
+    <h1 id="about-title" lang="en">Gary</h1>
+    <p class="intro">记录学习、技术探索与校园生活。</p>
+    <p>建立这个博客，是为了记录学习过程、技术探索和个人思考。</p>
+  </section>
+
+  <section class="about-topics" aria-label="记录方向">
+    <div>
+      <h2 lang="en">Learning Notes</h2>
+      <p>学习记录与知识理解。</p>
+    </div>
+    <div>
+      <h2 lang="en">Technology</h2>
+      <p>技术探索与实践。</p>
+    </div>
+    <div>
+      <h2 lang="en">Campus Life</h2>
+      <p>校园生活与个人思考。</p>
+    </div>
+  </section>
+{% endblock %}

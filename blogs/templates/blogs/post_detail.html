@@ -1,0 +1,52 @@
+{% extends "blogs/base.html" %}
+{% load static %}
+
+{% block title %}{{ post.title }} · My Personal Blog{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'blogs/css/highlight.css' %}">
+  {% if article.has_math %}
+    <script src="{% static 'blogs/js/mathjax-config.js' %}" defer></script>
+    {% include "blogs/mathjax.html" %}
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  <article class="reading-column">
+    <a class="back-link" href="{% url 'blogs:home' %}"><span aria-hidden="true">←</span> 返回首页</a>
+    {% if user == post.owner %}
+      <a class="action edit-link" href="{% url 'blogs:post_edit' post.pk %}">Edit Article</a>
+    {% endif %}
+    <header class="article-header">
+      <p class="category">{{ post.get_category_display }}</p>
+      <h1>{{ post.title }}</h1>
+      <div class="metadata">
+        <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y.m.d" }}</time>
+        <span>作者 {{ post.owner.get_username }}</span>
+        <span>约 {{ article.reading_minutes }} 分钟阅读</span>
+      </div>
+      {% with tags=post.tags.all %}
+        {% if tags %}
+          <ul class="tags" aria-label="标签">
+            {% for tag in tags %}
+              <li>{{ tag.name }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+    </header>
+
+    {% if post.summary %}
+      <section class="article-summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">核心观点</h2>
+        <p>{{ post.summary }}</p>
+      </section>
+    {% endif %}
+
+    {% if post.cover_image %}
+      <img class="article-cover" src="{{ post.cover_image.url }}" alt="文章封面">
+    {% endif %}
+
+    {% include "blogs/article_body.html" %}
+  </article>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "blogs/base.html" %}
+
+{% block content %}
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow" lang="en">My Personal Blog</p>
+      <h1 id="hero-title" lang="en">Hi, I'm Gary.</h1>
+      <p class="intro">记录学习、技术探索与校园生活。</p>
+    </div>
+    <div class="hero-mark" aria-hidden="true">G</div>
+  </section>
+
+  <section class="journal" aria-labelledby="journal-title">
+    <div class="section-heading">
+      <h2 id="journal-title">文章</h2>
+    </div>
+    {% for post in posts %}
+      <article class="post-row">
+        <div class="metadata post-row-meta">
+          <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y.m.d" }}</time>
+          <span class="category">{{ post.get_category_display }}</span>
+        </div>
+        <div>
+          <h3><a href="{% url 'blogs:post_detail' post.pk %}">{{ post.title }}</a></h3>
+          <p class="byline">作者 {{ post.owner.get_username }}</p>
+          <p class="excerpt">{% if post.summary.strip %}{{ post.summary }}{% else %}{{ post.excerpt|truncatechars:160 }}{% endif %}</p>
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty-state">
+        <h3 lang="en">No stories yet.</h3>
+        <p>这里暂时还没有文章，期待未来的每一次记录。</p>
+        {% if user.is_authenticated %}<a href="{% url 'blogs:post_create' %}">写第一篇文章</a>{% endif %}
+      </div>
+    {% endfor %}
+  </section>
+{% endblock %}
