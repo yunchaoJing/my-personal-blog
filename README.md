@@ -34,7 +34,7 @@ Python 包的版本约束见 [requirements.txt](requirements.txt)。公式页和
 已有本地项目时，从项目根目录（包含 `manage.py`）直接进入第 2 步。首次克隆私有仓库需要获授权的 GitHub 账号。仓库发布后，将下面的 `OWNER` 替换为 GitHub 用户名或组织名。
 
 ```powershell
-git clone https://github.com/OWNER/my-personal-blog.git
+git clone https://github.com/yunchaoJing/my-personal-blog.git
 Set-Location .\my-personal-blog
 ```
 
