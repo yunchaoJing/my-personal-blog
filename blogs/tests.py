@@ -220,7 +220,7 @@ class PublicPagesTests(TestCase):
             self.assertContains(
                 response, f'<a href="{link}">{post.title}</a>', html=True
             )
-        self.assertContains(response, "page-test-author")
+        self.assertContains(response, "Gary · 敬云超")
         self.assertContains(response, "技术探索")
         self.assertContains(response, "完整的核心观点。")
         self.assertNotContains(response, "No stories yet.")
@@ -258,7 +258,7 @@ class PublicPagesTests(TestCase):
             post.summary,
             "核心观点",
             "页面测试标签",
-            "page-test-author",
+            "Gary · 敬云超",
             "技术探索",
             "/media/blog_covers/cover.png",
             "返回首页",
