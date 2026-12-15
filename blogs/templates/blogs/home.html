@@ -1,13 +1,15 @@
 {% extends "blogs/base.html" %}
+{% load static %}
 
 {% block content %}
   <section class="hero" aria-labelledby="hero-title">
     <div>
       <p class="eyebrow" lang="en">My Personal Blog</p>
       <h1 id="hero-title" lang="en">Hi, I'm Gary.</h1>
+      <p class="hero-name-cn" lang="zh-CN">敬云超</p>
       <p class="intro">记录学习、技术探索与校园生活。</p>
     </div>
-    <div class="hero-mark" aria-hidden="true">G</div>
+    <img class="hero-mark hero-avatar" src="{% static 'blogs/images/avatar.webp' %}" alt="" aria-hidden="true">
   </section>
 
   <section class="journal" aria-labelledby="journal-title">
@@ -22,7 +24,7 @@
         </div>
         <div>
           <h3><a href="{% url 'blogs:post_detail' post.pk %}">{{ post.title }}</a></h3>
-          <p class="byline">作者 {{ post.owner.get_username }}</p>
+          <p class="byline">作者 Gary · 敬云超</p>
           <p class="excerpt">{% if post.summary.strip %}{{ post.summary }}{% else %}{{ post.excerpt|truncatechars:160 }}{% endif %}</p>
         </div>
       </article>

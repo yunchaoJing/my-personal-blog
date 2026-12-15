@@ -31,7 +31,7 @@ Python 包的版本约束见 [requirements.txt](requirements.txt)。公式页和
 
 ### 1. 获取代码
 
-已有本地项目时，从项目根目录（包含 `manage.py`）直接进入第 2 步。首次克隆私有仓库需要获授权的 GitHub 账号。
+已有本地项目时，从项目根目录（包含 `manage.py`）直接进入第 2 步。公开仓库可以直接克隆；若仓库设置为私有，则需要获授权的 GitHub 账号。
 
 ```powershell
 git clone https://github.com/yunchaoJing/my-personal-blog.git
@@ -164,7 +164,7 @@ my-personal-blog/
 
 Django 测试运行器使用独立的测试数据库。覆盖模型、Admin、访客阅读、登录退出、作者权限、封面、Markdown 清洗、代码、目录、公式标记和阅读时间。浏览器中的公式排版和移动布局需要另行检查。
 
-2026-12-13 在 Windows、Python 3.12.7 和 Django 5.2.20 下执行以上检查，43 项测试全部通过，系统检查 0 项问题，模型与迁移一致。
+2026-12-15 在 Windows、Python 3.12.7 和 Django 5.2.20 下执行以上检查，48 项测试全部通过，系统检查 0 项问题，模型与迁移一致。
 
 ## 安全与权限
 

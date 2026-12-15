@@ -22,7 +22,7 @@
       <h1>{{ post.title }}</h1>
       <div class="metadata">
         <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y.m.d" }}</time>
-        <span>作者 {{ post.owner.get_username }}</span>
+        <span>作者 Gary · 敬云超</span>
         <span>约 {{ article.reading_minutes }} 分钟阅读</span>
       </div>
       {% with tags=post.tags.all %}

@@ -3,25 +3,137 @@
 {% block title %}About · My Personal Blog{% endblock %}
 
 {% block content %}
+
+  <!-- 个人介绍 -->
   <section class="about-intro" aria-labelledby="about-title">
-    <p class="eyebrow" lang="en">My Personal Blog</p>
+    <p class="eyebrow"><span lang="en">ABOUT</span><span aria-hidden="true"> · </span><span lang="zh-CN">关于我</span></p>
     <h1 id="about-title" lang="en">Gary</h1>
+    <p class="about-name-cn" lang="zh-CN">敬云超</p>
     <p class="intro">记录学习、技术探索与校园生活。</p>
-    <p>建立这个博客，是为了记录学习过程、技术探索和个人思考。</p>
+    <p>
+      建立这个博客，是为了记录学习过程、技术探索和个人思考。
+      我希望把学到的知识转化为真正能够运行的项目，
+      也记录那些在实践中逐渐形成的新想法。
+    </p>
   </section>
 
-  <section class="about-topics" aria-label="记录方向">
-    <div>
-      <h2 lang="en">Learning Notes</h2>
-      <p>学习记录与知识理解。</p>
+
+  <!-- 已完成项目 -->
+  <section class="about-project about-project-completed"
+           aria-labelledby="campusgo-title">
+
+    <div class="about-project-heading">
+      <p class="about-kicker">
+        项目实践
+        <span class="about-status">课程项目 · 阶段性完成</span>
+      </p>
+
+      <h2 id="campusgo-title">CampusGo 校园智能出行助手</h2>
+
+      <p class="about-project-lead">
+        让自然语言成为组织校园与城市出行计划的入口。
+      </p>
     </div>
-    <div>
-      <h2 lang="en">Technology</h2>
-      <p>技术探索与实践。</p>
+
+    <div class="about-project-body">
+      <p>
+        CampusGo 是一个面向校园与城市出行场景的 AI Agent 项目。
+        用户可以通过自然语言描述出行需求，
+        系统整合地点搜索、天气、公交路线与周边信息，
+        生成可调整的行程方案。
+      </p>
+
+      <p>
+        在团队项目中，我主要参与地点与天气能力建设、
+        模型与工具接入，以及真实 API 环境下的系统集成和联调，
+        推动 Agent 从原型走向完整可运行的闭环。
+      </p>
     </div>
-    <div>
-      <h2 lang="en">Campus Life</h2>
-      <p>校园生活与个人思考。</p>
+
+    <div class="about-project-tags" aria-label="项目关键词">
+      <span>AI Agent</span>
+      <span>GLM</span>
+      <span>MCP</span>
+      <span>地图与天气 API</span>
+      <span>行程规划</span>
     </div>
+
   </section>
+  <!-- 近期正在探索 -->
+  <section class="about-project" aria-labelledby="project-title">
+
+    <div class="about-project-heading">
+      <p class="about-kicker">
+        近期正在探索
+        <span class="about-status">进行中</span>
+      </p>
+
+      <h2 id="project-title">智能手语翻译手套</h2>
+
+      <p class="about-project-lead">
+        面向中国手语连续表达的识别与理解。
+      </p>
+    </div>
+
+    <div class="about-project-body">
+      <p>
+        这是一个围绕无障碍交流展开的探索项目。
+        项目围绕手套传感与摄像头辅助验证展开。
+        目前先通过摄像头关键点开展手势识别实验，
+        并逐步探索手套传感数据与视觉信息的结合。
+      </p>
+
+      <p>
+        当前以单手静态手势识别作为基础，
+        逐步探索双手协同识别、动态手势，
+        以及手部与面部相对位置关系的识别。
+        最终希望能够从单个手势识别走向连续手语表达的理解。
+      </p>
+
+      <p>
+        这项工作仍处于研发阶段，
+        目前还有不少需要解决的技术问题。
+        我也希望在这个过程中，更深入地理解计算机视觉、
+        时序建模与人机交互。
+      </p>
+    </div>
+
+    <div class="about-project-tags" aria-label="项目关键词">
+      <span>中国手语</span>
+      <span>智能手套</span>
+      <span>计算机视觉</span>
+      <span>双手协同识别探索</span>
+      <span>无障碍技术</span>
+    </div>
+
+  </section>
+
+  <!-- 个人记录方向 -->
+  <section class="about-topics" aria-label="记录方向">
+
+    <div>
+      <h2>学习记录</h2>
+      <p>整理课程知识、技术原理与自己的理解。</p>
+    </div>
+
+    <div>
+      <h2>技术探索</h2>
+      <p>通过项目实践，理解 AI 系统从想法到落地的过程。</p>
+    </div>
+
+    <div>
+      <h2>校园生活</h2>
+      <p>记录校园经历、日常观察与阶段性的个人思考。</p>
+    </div>
+
+  </section>
+
+  <!-- 个人寄语 -->
+  <section class="about-note">
+    <p>
+      希望把学到的知识用在真实的问题上，
+      也认真记录每一次尝试中的问题、收获与新的可能。
+    </p>
+  </section>
+
 {% endblock %}

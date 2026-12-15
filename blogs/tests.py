@@ -199,6 +199,8 @@ class PublicPagesTests(TestCase):
     def test_home_shows_gary_and_empty_state_to_guests(self):
         response = self.client.get(reverse("blogs:home"))
         self.assertContains(response, "Hi, I'm Gary.")
+        self.assertContains(response, "敬云超")
+        self.assertEqual(response.content.decode("utf-8").count("敬云超"), 2)
         self.assertContains(response, "记录学习、技术探索与校园生活。")
         self.assertContains(response, "No stories yet.")
         self.assertContains(response, "这里暂时还没有文章，期待未来的每一次记录。")
@@ -236,9 +238,9 @@ class PublicPagesTests(TestCase):
         self.assertContains(response, text[:157] + "...")
         self.assertNotContains(response, text)
 
-    def test_about_displays_the_three_journal_topics(self):
+    def test_about_displays_projects_and_journal_topics(self):
         response = self.client.get(reverse("blogs:about"))
-        for label in ("Gary", "Learning Notes", "Technology", "Campus Life"):
+        for label in ("Gary", "敬云超", "关于我", "CampusGo", "校园智能出行助手", "课程项目", "自然语言", "智能手语翻译手套", "进行中", "学习记录", "技术探索", "校园生活"):
             self.assertContains(response, label)
         self.assertFalse(response.wsgi_request.user.is_authenticated)
 
@@ -446,3 +448,150 @@ class ReadingTimeTests(SimpleTestCase):
         self.assertEqual(render_markdown(source).reading_minutes, 1)
         source += "\n\n```text\n" + "token " * 101 + "\n```"
         self.assertEqual(render_markdown(source).reading_minutes, 2)
+
+
+class EditorPermissionTests(TestCase):
+
+    @classmethod
+    def setUpTestData(cls):
+        users = get_user_model()
+
+        cls.author = users.objects.create_user(
+            username="permission-author"
+        )
+
+        cls.other = users.objects.create_user(
+            username="permission-other"
+        )
+
+    def create_post(self):
+        return BlogPost.objects.create(
+            title="权限测试原始标题",
+            text="原始正文",
+            owner=self.author,
+            category=BlogPost.Category.LEARNING,
+        )
+
+    def valid_post_data(self, title, forged_owner=None):
+        data = {
+            "title": title,
+            "summary": "测试核心观点",
+            "category": BlogPost.Category.LEARNING,
+            "text": "## 测试正文\n\n内容正常。",
+        }
+
+        if forged_owner is not None:
+            data["owner"] = forged_owner.pk
+
+        return data
+
+    def test_guest_cannot_create_or_edit_posts(self):
+        post = self.create_post()
+        original_count = BlogPost.objects.count()
+
+        create_url = reverse("blogs:post_create")
+        edit_url = reverse("blogs:post_edit", args=[post.pk])
+
+        self.assertEqual(self.client.get(create_url).status_code, 302)
+        self.assertEqual(self.client.post(create_url, {}).status_code, 302)
+
+        self.assertEqual(self.client.get(edit_url).status_code, 302)
+        self.assertEqual(self.client.post(edit_url, {}).status_code, 302)
+
+        self.assertEqual(BlogPost.objects.count(), original_count)
+
+        post.refresh_from_db()
+        self.assertEqual(post.title, "权限测试原始标题")
+
+    def test_authenticated_user_can_create_post_and_cannot_forge_owner(self):
+        self.client.force_login(self.author)
+
+        response = self.client.get(reverse("blogs:post_create"))
+        self.assertEqual(response.status_code, 200)
+
+        response = self.client.post(
+            reverse("blogs:post_create"),
+            self.valid_post_data(
+                "权限测试新文章",
+                forged_owner=self.other,
+            ),
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+        post = BlogPost.objects.get(title="权限测试新文章")
+
+        self.assertEqual(post.owner_id, self.author.pk)
+
+    def test_author_can_edit_own_post_without_changing_owner(self):
+        post = self.create_post()
+
+        self.client.force_login(self.author)
+
+        edit_url = reverse("blogs:post_edit", args=[post.pk])
+
+        self.assertEqual(self.client.get(edit_url).status_code, 200)
+
+        response = self.client.post(
+            edit_url,
+            self.valid_post_data(
+                "修改后的文章标题",
+                forged_owner=self.other,
+            ),
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+        post.refresh_from_db()
+
+        self.assertEqual(post.title, "修改后的文章标题")
+        self.assertEqual(post.owner_id, self.author.pk)
+
+    def test_other_user_cannot_edit_another_users_post(self):
+        post = self.create_post()
+
+        self.client.force_login(self.other)
+
+        edit_url = reverse("blogs:post_edit", args=[post.pk])
+
+        self.assertEqual(self.client.get(edit_url).status_code, 403)
+
+        response = self.client.post(
+            edit_url,
+            self.valid_post_data("越权修改"),
+        )
+
+        self.assertEqual(response.status_code, 403)
+
+        post.refresh_from_db()
+
+        self.assertEqual(post.title, "权限测试原始标题")
+        self.assertEqual(post.owner_id, self.author.pk)
+
+    def test_preview_requires_authenticated_post_request(self):
+        preview_url = reverse("blogs:preview")
+
+        response = self.client.post(
+            preview_url,
+            {"text": "测试正文"},
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+        self.client.force_login(self.author)
+
+        self.assertEqual(
+            self.client.get(preview_url).status_code,
+            405,
+        )
+
+        response = self.client.post(
+            preview_url,
+            {"text": "## 测试正文"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response["Content-Type"].split(";")[0],
+            "application/json",
+        )
